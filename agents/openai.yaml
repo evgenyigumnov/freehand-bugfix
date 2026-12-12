@@ -1,0 +1,3 @@
+interface:
+  display_name: "Freehand Bugfix"
+  short_description: "Reproduce bugs with tests and diagnose them with logs"
