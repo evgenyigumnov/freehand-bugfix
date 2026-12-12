@@ -1,29 +1,20 @@
 ---
 name: freehand-bugfix
-description: Reproduce and fix software bugs with a failing regression test first, then use test-run logs to identify and verify the cause.
+description: "For software bug fixes: reproduce with a failing regression test, diagnose from test logs, and verify the fix."
 ---
 
 # Freehand Bugfix
 
-Use this skill when diagnosing or fixing a software bug.
+Follow this red-green loop for bug fixes.
 
-## 1. Reproduce the bug before changing production code
+## Red first
 
-- Inspect the relevant implementation and existing tests to understand the reported behavior.
-- Add the smallest regression test that captures the incorrect behavior and the expected result.
-- Run that test before editing production code. Confirm that it fails because of the reported bug, rather than because of a broken test setup or an unrelated failure.
-- If it passes or fails for another reason, refine the test or investigate the setup. Do not start the production fix until the test reliably demonstrates the bug.
+Inspect the relevant code and tests. Write the smallest regression test for the expected behavior and run it before changing production code. Proceed only when it fails because of the bug; fix the test or setup if it fails for another reason.
 
-## 2. Use logs to find and verify the cause
+## Read the logs
 
-- Add useful logging on the code path involved in the bug, following the project's logging conventions. Include the relevant decisions and state needed to understand what happened; do not log secrets or unnecessary sensitive data.
-- Run the failing regression test and read its logs as well as its assertion output.
-- If the logs do not make the cause clear, add more specific logging around the suspected path and run the test again. Repeat until the logs explain the failure well enough to guide the fix.
-- Keep logging that is useful for diagnosing this class of failure. Remove temporary, redundant instrumentation when it is no longer needed, while retaining actionable diagnostics.
+Add actionable logging on the affected code path, following project conventions. Run the failing test and inspect its logs. If the cause is unclear, add precise context and rerun until the logs explain the failure. Keep useful diagnostics; omit secrets and temporary noise.
 
-## 3. Fix and confirm
+## Fix and go green
 
-- Use the failing test and logs as evidence for the cause, then make the smallest appropriate production change.
-- Run the same regression test again and confirm it now passes. Run relevant neighboring tests or the broader suite when appropriate.
-- Read the logs after the passing run too. Check that they are consistent with the corrected behavior and contain enough context for future diagnosis.
-- Report which test first reproduced the bug, what changed, and which checks passed. If the reproduction or post-fix test cannot be run, state that clearly and do not claim the bug is verified as fixed.
+Use the test and logs to make the smallest supported fix. Rerun the same test and confirm it passes; inspect the new logs and run relevant tests. Report the reproduction, fix, and checks. If the test cannot run, say the fix is unverified.
